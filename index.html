@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Sanzay Games — Play Free Browser Games</title>
-<meta name="description" content="Sanzay Games: free playable browser games — Snake, Breakout, Tap Bird, Tic Tac Toe, Memory Match and Rock Paper Scissors. No install, works on phone and desktop.">
+<meta name="description" content="Sanzay Games: free playable browser games — Snake, Breakout, Tap Bird, Tic Tac Toe, Memory Match, Rock Paper Scissors and Sudoku. No install, works on phone and desktop.">
 <meta name="theme-color" content="#0b1020">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎮</text></svg>">
 <link rel="stylesheet" href="styles.css">
@@ -23,13 +23,13 @@
   <section class="hero">
     <p class="eyebrow">FREE • NO INSTALL • PHONE &amp; DESKTOP</p>
     <h1>Play games<br><span class="grad">right in your browser.</span></h1>
-    <p class="sub">Six classic games, rebuilt for quick fun. Tap a card, play instantly, and chase your best score — scores are saved on your device.</p>
+    <p class="sub">Seven classic games, rebuilt for quick fun. Tap a card, play instantly, and chase your best score — scores are saved on your device.</p>
     <div class="hero-actions">
       <a class="btn primary" href="#games">▶ Play now</a>
       <button class="btn ghost" id="randomBtn" type="button">🎲 Surprise me</button>
     </div>
     <div class="stats">
-      <div><strong>6</strong><span>playable games</span></div>
+      <div><strong>7</strong><span>playable games</span></div>
       <div><strong>0</strong><span>downloads</span></div>
       <div><strong>100%</strong><span>free</span></div>
     </div>
@@ -89,6 +89,12 @@
         <h3>Rock Paper Scissors</h3><p>First to 5 wins the match. Pick your move and read the computer.</p>
         <div class="meta"><span>Quick</span><span data-best="rps"></span></div>
         <button class="btn primary play" data-game="rps" type="button">Play RPS</button>
+      </article>
+      <article class="card" data-cat="puzzle classic" data-name="sudoku number puzzle">
+        <div class="art memory-art">🔢</div>
+        <h3>Sudoku</h3><p>Solve the staircase puzzle with pencil notes and saved progress.</p>
+        <div class="meta"><span>Puzzle</span></div>
+        <a class="btn primary" href="sudoku/">Play Sudoku</a>
       </article>
     </div>
     <p id="noResults" class="empty" hidden>No game matches that search. Try “snake”.</p>
