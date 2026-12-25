@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sanzay Games — Play Free Browser Games</title>
+<meta name="description" content="Sanzay Games: free playable browser games — Snake, Breakout, Tap Bird, Tic Tac Toe, Memory Match and Rock Paper Scissors. No install, works on phone and desktop.">
+<meta name="theme-color" content="#0b1020">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎮</text></svg>">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="logo" href="#top">🎮 <span>Sanzay</span> Games</a>
+  <nav>
+    <a href="#games">Games</a>
+    <a href="#featured">Featured</a>
+    <a href="https://github.com/sanzay83/sanzay-games" target="_blank" rel="noopener">GitHub</a>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <p class="eyebrow">FREE • NO INSTALL • PHONE &amp; DESKTOP</p>
+    <h1>Play games<br><span class="grad">right in your browser.</span></h1>
+    <p class="sub">Six classic games, rebuilt for quick fun. Tap a card, play instantly, and chase your best score — scores are saved on your device.</p>
+    <div class="hero-actions">
+      <a class="btn primary" href="#games">▶ Play now</a>
+      <button class="btn ghost" id="randomBtn" type="button">🎲 Surprise me</button>
+    </div>
+    <div class="stats">
+      <div><strong>6</strong><span>playable games</span></div>
+      <div><strong>0</strong><span>downloads</span></div>
+      <div><strong>100%</strong><span>free</span></div>
+    </div>
+  </section>
+
+  <section id="games" class="section">
+    <div class="section-head">
+      <h2>Choose your game</h2>
+      <input id="search" type="search" placeholder="Search games…" aria-label="Search games">
+    </div>
+    <div class="chips" role="tablist" aria-label="Filter games">
+      <button class="chip active" data-filter="all" type="button">All</button>
+      <button class="chip" data-filter="arcade" type="button">Arcade</button>
+      <button class="chip" data-filter="puzzle" type="button">Puzzle</button>
+      <button class="chip" data-filter="classic" type="button">Classic</button>
+      <button class="chip" data-filter="quick" type="button">Quick</button>
+    </div>
+
+    <div class="grid" id="gameGrid">
+      <article class="card" data-cat="arcade classic" data-name="snake">
+        <div class="art snake-art">🐍</div>
+        <h3>Snake</h3><p>Eat, grow, don't bite yourself. Swipe, tap the pad, or use arrow keys.</p>
+        <div class="meta"><span>Arcade</span><span data-best="snake"></span></div>
+        <button class="btn primary play" data-game="snake" type="button">Play Snake</button>
+      </article>
+
+      <article class="card" data-cat="arcade classic" data-name="breakout brick breaker">
+        <div class="art breakout-art">🧱</div>
+        <h3>Breakout</h3><p>Smash every brick with the bouncing ball. Move the paddle with mouse or finger.</p>
+        <div class="meta"><span>Arcade</span><span data-best="breakout"></span></div>
+        <button class="btn primary play" data-game="breakout" type="button">Play Breakout</button>
+      </article>
+
+      <article class="card" data-cat="arcade quick" data-name="tap bird flappy">
+        <div class="art bird-art">🐤</div>
+        <h3>Tap Bird</h3><p>Tap or press space to flap through the pipes. One hit and it's over.</p>
+        <div class="meta"><span>Arcade</span><span data-best="bird"></span></div>
+        <button class="btn primary play" data-game="bird" type="button">Play Tap Bird</button>
+      </article>
+
+      <article class="card" data-cat="classic quick" data-name="tic tac toe">
+        <div class="art ttt-art">❌⭕</div>
+        <h3>Tic Tac Toe</h3><p>You are X. Outsmart the computer — it blocks your wins and takes its own.</p>
+        <div class="meta"><span>Classic</span><span data-best="ttt"></span></div>
+        <button class="btn primary play" data-game="ttt" type="button">Play Tic Tac Toe</button>
+      </article>
+
+      <article class="card" data-cat="puzzle classic" data-name="memory match cards">
+        <div class="art memory-art">🃏</div>
+        <h3>Memory Match</h3><p>Flip the cards and find all 8 pairs in as few moves as you can.</p>
+        <div class="meta"><span>Puzzle</span><span data-best="memory"></span></div>
+        <button class="btn primary play" data-game="memory" type="button">Play Memory</button>
+      </article>
+
+      <article class="card" data-cat="quick classic" data-name="rock paper scissors">
+        <div class="art rps-art">✊✋✌️</div>
+        <h3>Rock Paper Scissors</h3><p>First to 5 wins the match. Pick your move and read the computer.</p>
+        <div class="meta"><span>Quick</span><span data-best="rps"></span></div>
+        <button class="btn primary play" data-game="rps" type="button">Play RPS</button>
+      </article>
+    </div>
+    <p id="noResults" class="empty" hidden>No game matches that search. Try “snake”.</p>
+  </section>
+
+  <section id="stage" class="section stage" hidden>
+    <div class="stage-head">
+      <div>
+        <h2 id="stageTitle">Game</h2>
+        <p id="stageHint" class="hint"></p>
+      </div>
+      <div class="stage-actions">
+        <button class="btn ghost" id="restartBtn" type="button">↻ Restart</button>
+        <button class="btn ghost" id="closeBtn" type="button">✕ Close</button>
+      </div>
+    </div>
+    <div id="scorebar" class="scorebar" aria-live="polite"></div>
+    <div id="gameArea" class="game-area"></div>
+    <div id="gameControls" class="game-controls"></div>
+  </section>
+
+  <section id="featured" class="section">
+    <h2>More from Sanzay</h2>
+    <div class="featured">
+      <div>
+        <h3>🇳🇵 Nepal Driving License Quiz</h3>
+        <p>All 500 written-exam questions in English and नेपाली, with mock exam, practice and study modes.</p>
+      </div>
+      <a class="btn primary" href="https://sanzay83.github.io/nepal-driving-license-quiz/" target="_blank" rel="noopener">Open quiz →</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>Built by <a href="https://github.com/sanzay83" target="_blank" rel="noopener">Sanzay Duwal</a> • Hosted free on GitHub Pages • Best scores stay on your device</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
